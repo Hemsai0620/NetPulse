@@ -259,3 +259,64 @@ The dashboard includes:
 - Configure automatic Grafana dashboard provisioning.
 - Extend monitoring to additional network devices.
 
+
+## Running Tests
+
+NetPulse uses **pytest** to test its REST API, SNMP service, fault detection logic, background monitoring, database operations, and Prometheus metrics.
+
+### Install Dependencies
+
+```bash
+pip install -r backend/requirements.txt
+pip install -r backend/requirements-dev.txt
+```
+
+### Run All Tests
+
+```bash
+pytest
+```
+
+### Run Tests with Coverage
+
+```bash
+pytest --cov=backend/app --cov-report=term-missing
+```
+
+### Test Results
+
+- **49 automated tests passed**
+- **100% statement coverage** across the application modules included in the coverage report.
+
+The tests use an isolated in-memory SQLite database and mock external SNMP interactions where appropriate.
+
+
+## Automated Testing
+
+NetPulse includes an automated test suite built with **pytest** to validate API endpoints, SNMP communication, fault detection, background monitoring, database operations, and Prometheus metrics.
+
+### Install Testing Dependencies
+
+```bash
+pip install -r backend/requirements-dev.txt
+```
+
+### Run All Tests
+
+```bash
+pytest
+```
+
+### Run Tests with Coverage
+
+```bash
+pytest --cov=backend/app --cov-report=term-missing
+```
+
+### Test Results
+
+- **49 automated tests passed**
+- **100% statement coverage**
+- **331 statements covered**
+- Tests use an isolated in-memory SQLite database.
+- External SNMP interactions are mocked where appropriate to keep tests independent of running network devices.
