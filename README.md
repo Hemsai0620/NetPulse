@@ -232,13 +232,12 @@ The Grafana dashboard provides visibility into network performance and device he
 ### Normal Operation
 
 All three simulated devices are online, with zero active alerts.
-
-
+![NetPulse dashboard showing normal device operation](docs/images/dashboard-overview.png)
 
 ### Fault Detection
 
 Demonstrates device failure detection, offline status monitoring, and active alert generation.
-
+![NetPulse dashboard showing fault detection](docs/images/fault-detection.png)
 
 
 ### Dashboard Monitoring Panels
@@ -253,42 +252,12 @@ The dashboard includes:
 
 ## Future Improvements
 
-- Add automated unit and integration tests using Pytest.
 - Implement SNMP trap-based event handling.
 - Add SNMPv3 authentication and encryption.
 - Configure automatic Grafana dashboard provisioning.
 - Extend monitoring to additional network devices.
+- Introduce more advanced anomaly detection mechanisms.
 
-
-## Running Tests
-
-NetPulse uses **pytest** to test its REST API, SNMP service, fault detection logic, background monitoring, database operations, and Prometheus metrics.
-
-### Install Dependencies
-
-```bash
-pip install -r backend/requirements.txt
-pip install -r backend/requirements-dev.txt
-```
-
-### Run All Tests
-
-```bash
-pytest
-```
-
-### Run Tests with Coverage
-
-```bash
-pytest --cov=backend/app --cov-report=term-missing
-```
-
-### Test Results
-
-- **49 automated tests passed**
-- **100% statement coverage** across the application modules included in the coverage report.
-
-The tests use an isolated in-memory SQLite database and mock external SNMP interactions where appropriate.
 
 
 ## Automated Testing
